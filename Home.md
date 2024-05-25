@@ -1,13 +1,18 @@
 Welcome to the OPTIMA-ICCS wiki!
 
 # OOPS Library
-The OOPS Library is a set of BLAS functions implemented for execution on Alveo High Performance Compute Cards / Data center accelerator Cards
+The OOPS Library is a set of linear algebra functions implemented and optimized for execution on Alveo High Performance Compute Cards / Data center accelerator Cards
 
 The below list contains each implemented kernel of OOPS library.
 Some kernels have limitations regarding their execution.
 These limitation are refereed below each kernel
-
+## BLAS
 ## L1
+* asum
+* axpy
+* iamax
+* iamin
+* 
 
 ## L2
 
@@ -15,7 +20,7 @@ These limitation are refereed below each kernel
 
 ## SpMV
 
-## SpMV
+## CAE
 
 The project structure is as follows
 
@@ -25,11 +30,6 @@ Contains host code for each kernel (workload generation, preparation/collection 
 # kernel folder 
 Contains HW kernels for different BLAS functions.
   
-
-## L1
-* 
-
-
 # kernel_config_files folder
 Contains cfg files required for kernels (during compilation of kernel code, system synthesis and packaging)
 

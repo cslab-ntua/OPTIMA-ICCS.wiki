@@ -71,19 +71,36 @@ Contains a generic template project, that can be used to test all the kernels. T
 ***
 
 # How to use the template project to test the kernels
+## Initial configuration
 1. Clone the main branch OPTIMA-ICCS repository 
     - This can be done from the main page of the [repository](https://github.com/cslab-ntua/OPTIMA-ICCS/tree/main) 
-2. Navigate to the template project directory
-    - `cd your_path_to_git_repo/OPTIMA-ICCS/template_project/`
-3. Use the copy_files.sh script in order to copy into the template_project the kernel for testing
-    - `bash copy_files.sh -k="kernel_name"` You can change the "kernel_name" with the desired kernel from the [list](https://github.com/cslab-ntua/OPTIMA-ICCS/wiki/Home/wiki#l1)
-4. Open the make_script.sh with a text editor
-5. Navigate to line 64 and change the XILINX variables according to you system setup
-    -
+2. Navigate to the root of template project directory
+
+        cd your_path_to_git_repo/OPTIMA-ICCS/template_project/
+
+3. Open the make_script.sh with a text editor
+4. Navigate to _line 64_ and change the XILINX variables according to you system setup
+
         export XILINX_XRT=/opt/xilinx/xrt
-          export XILINX_VIVADO=/opt/Xilinx/Vivado/2022.1/
-          export XILINX_VITIS=/opt/Xilinx/Vitis/2022.1/
-          export XILINX_VITIS_HLS=/opt/Xilinx/Vitis_HLS/2022.1/
+        export XILINX_VIVADO=/opt/Xilinx/Vivado/2022.1/
+        export XILINX_VITIS=/opt/Xilinx/Vitis/2022.1/
+        export XILINX_VITIS_HLS=/opt/Xilinx/Vitis_HLS/2022.1/
+
+## Testing kernels
+1. Navigate to the root of template project directory
+
+        cd your_path_to_git_repo/OPTIMA-ICCS/template_project/
+
+2. Use the copy_files.sh script in order to copy into the template_project the kernel for testing. You can change the "kernel_name" with the desired kernel from the [list](https://github.com/cslab-ntua/OPTIMA-ICCS/wiki/Home/wiki#l1)
+
+        bash copy_files.sh -k="kernel_name"
+
+3. Execute the make_scirpt.sh with the desired arguments.
+    - \-k=\* or --kernel=\*   : specify the "kernel_name"
+    - \-c=\* or --cus=\*      : specify the number of CUs depending on the kernel implementation. You can check the supported numbers of CUs for a specific kernel by navigating to the corresponding directory inside the [kernel_config_files](https://github.com/cslab-ntua/OPTIMA-ICCS/tree/main/kernel_config_files) directory. The supported number of CUs for each kernel is also referred on the .cfg files name 
+    - \-p=\* or --platform=\* : specify the platform. Could be either "u55" or "u280". The default setting is "u55"
+    - \-t=\* or --target=\*   : specify the target for building the project. Could be "Emulation-SW", "Emulation-HW" or "Hardware". The default value is "Emulation-SW"
+
         
 
 

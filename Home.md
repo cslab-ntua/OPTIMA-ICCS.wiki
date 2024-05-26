@@ -71,6 +71,15 @@ Contains a generic template project, that can be used to test all the kernels. T
 ***
 
 # How to use the template project to test the kernels
+## Clarification
+We have tested every kernel with the provided scripts and template project with our system. 
+Our system setup basic information
+- OS type and version : Ubuntu 20.04
+- Tools version: Vitis 2022.2
+- Target Platform : Alveo U55C High Performance Compute Card
+
+This guide assumes that you have a fully working system with the above characteristics as well.
+ 
 ## Initial configuration
 1. Clone the main branch OPTIMA-ICCS repository 
     - This can be done from the main page of the [repository](https://github.com/cslab-ntua/OPTIMA-ICCS/tree/main) 
@@ -91,15 +100,29 @@ Contains a generic template project, that can be used to test all the kernels. T
 
         cd your_path_to_git_repo/OPTIMA-ICCS/template_project/
 
-2. Use the copy_files.sh script in order to copy into the template_project the kernel for testing. You can change the "kernel_name" with the desired kernel from the [list](https://github.com/cslab-ntua/OPTIMA-ICCS/wiki/Home/wiki#l1)
+2. Use the copy_files.sh script in order to copy into the template_project the necessary files for kernel testing. You can find the supported kernels in [list](https://github.com/cslab-ntua/OPTIMA-ICCS/wiki/Home/wiki#l1). Their name can be used as argument when calling the script. Example of usage of the copy_files script.
 
-        bash copy_files.sh -k="kernel_name"
+        bash copy_files.sh -k=asum
 
-3. Execute the make_scirpt.sh with the desired arguments.
+3. Execute the make_scirpt.sh with the desired arguments. This script builds the entire project. 
     - \-k=\* or --kernel=\*   : specify the "kernel_name"
     - \-c=\* or --cus=\*      : specify the number of CUs depending on the kernel implementation. You can check the supported numbers of CUs for a specific kernel by navigating to the corresponding directory inside the [kernel_config_files](https://github.com/cslab-ntua/OPTIMA-ICCS/tree/main/kernel_config_files) directory. The supported number of CUs for each kernel is also referred on the .cfg files name 
     - \-p=\* or --platform=\* : specify the platform. Could be either "u55" or "u280". The default setting is "u55"
-    - \-t=\* or --target=\*   : specify the target for building the project. Could be "Emulation-SW", "Emulation-HW" or "Hardware". The default value is "Emulation-SW"
+    - \-t=\* or --target=\*   : specify the target for building the project. Could be "Emulation-SW", "Emulation-HW" or "Hardware". The default value is "Emulation-SW". Example of using the make_script.sh
+
+    ```
+         bash make_script.sh -k=asum -c=16 -t=Emulation-SW
+    ```
+4. Execute the run script by specifying the number of CUs and the target for execution. Example of usage of run_script
+
+        bash run_script.sh -c=16 -t=Emulation-SW
+
+If you want to test another kernel first you must bring the template project to its initial state. This can be done using the clean_project.sh script, which deletes all the extra files that are generating during the building process.
+
+        bash clean_project.sh
+
+
+
 
         
 

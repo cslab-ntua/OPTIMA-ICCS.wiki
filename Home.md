@@ -76,7 +76,7 @@ Contains a generic template project, that can be used to test all the kernels. T
 2. Navigate to the template project directory
     - `cd your_path_to_git_repo/OPTIMA-ICCS/template_project/`
 3. Use the copy_files.sh script in order to copy into the template_project the kernel for testing
-    - `bash copy_files.sh -k="kernel_name"` You can change the "kernel_name" with the desired kernel from the [list](https://github.com/cslab-ntua/OPTIMA-ICCS/wiki/Home/_edit#l1)
+    - `bash copy_files.sh -k="kernel_name"` You can change the "kernel_name" with the desired kernel from the [list](https://github.com/cslab-ntua/OPTIMA-ICCS/wiki/Home/wiki#l1)
 
 
 

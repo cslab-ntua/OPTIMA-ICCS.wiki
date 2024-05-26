@@ -77,6 +77,14 @@ Contains a generic template project, that can be used to test all the kernels. T
     - `cd your_path_to_git_repo/OPTIMA-ICCS/template_project/`
 3. Use the copy_files.sh script in order to copy into the template_project the kernel for testing
     - `bash copy_files.sh -k="kernel_name"` You can change the "kernel_name" with the desired kernel from the [list](https://github.com/cslab-ntua/OPTIMA-ICCS/wiki/Home/wiki#l1)
+4. Open the make_script.sh with a text editor
+5. Navigate to line 64 and change the XILINX variables according to you system setup
+    -
+        export XILINX_XRT=/opt/xilinx/xrt
+          export XILINX_VIVADO=/opt/Xilinx/Vivado/2022.1/
+          export XILINX_VITIS=/opt/Xilinx/Vitis/2022.1/
+          export XILINX_VITIS_HLS=/opt/Xilinx/Vitis_HLS/2022.1/
+        
 
 
 

@@ -76,7 +76,7 @@ We have tested every kernel with the provided scripts and template project with 
 Our system setup basic information
 - OS type and version : Ubuntu 20.04
 - Tools version: Vitis 2022.2
-- Target Platform : Alveo U55C High Performance Compute Card
+- Target Platform : [Alveo U55C High Performance Compute Card](https://docs.amd.com/v/u/en-US/ug1468-alveo-u55c)
 
 This guide assumes that you have a fully working system with the above characteristics as well.
  

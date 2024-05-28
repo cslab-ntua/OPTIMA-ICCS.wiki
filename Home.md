@@ -104,7 +104,7 @@ This guide assumes that you have a fully working system with the above character
 
         bash copy_files.sh -k=asum
 
-3. Execute the make_scirpt.sh with the desired arguments. This script builds the entire project. 
+3. Execute the make_script.sh with the desired arguments. This script builds the entire project. 
     - \-k=\* or --kernel=\*   : specify the "kernel_name"
     - \-c=\* or --cus=\*      : specify the number of CUs depending on the kernel implementation. You can check the supported numbers of CUs for a specific kernel by navigating to the corresponding directory inside the [kernel_config_files](https://github.com/cslab-ntua/OPTIMA-ICCS/tree/main/kernel_config_files) directory. The supported number of CUs for each kernel is also referred on the .cfg files name 
     - \-p=\* or --platform=\* : specify the platform. Could be either "u55" or "u280". The default setting is "u55"

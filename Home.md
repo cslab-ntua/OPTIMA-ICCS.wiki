@@ -9,40 +9,45 @@ The main idea for using this repository is to download a template project for th
 
 ## BLAS (Basic Linear Algebra Subprograms)
 ## L1
-
-* asum -> _sum of absolute values_ 
-    * N must be ..
-* axpy -> _y = a*x + y_ 
-* copy -> _copy x into y_
-* ddot -> _dot product with extended precision accumulation_
-* dot -> _dot product_
-* iamax -> _index of max abs value_
-* iamin -> _index of min abs value_
-* nrm2 -> _Euclidean Norm_
-* rot -> _setup Givens rotation_
-* rotm -> _setup modified Givens rotation_
-* scal -> _x = a*x_
-* swap -> _swap x and y_
+    
+| Kernel Name |                   Description                      |  Limitations   |
+| ----------- | -------------------------------------------------- | -----------    |
+| asum        | _sum of absolute values_                           | CUs: 1-16 N must be grater of equal to the number of used CUs  |
+| axpy        | _y = a*x + y_                                      | CUs: 1-16 N must be grater of equal to the number of used CUs  |
+| copy        | _copy x into y_                                    | CUs: 1-16 N must be grater of equal to the number of used CUs  |
+| ddot        | _dot product with extended precision accumulation_ | CUs: 1-10 N must be grater of equal to the number of used CUs  |
+| dot         | _dot product_                                      | CUs: 1-10 N must be grater of equal to the number of used CUs  |
+| iamax       | _index of max abs value_                           | CUs: 1-16 N must be grater of equal to the number of used CUs  |
+| iamin       | _index of min abs value_                           | CUs: 1-16 N must be grater of equal to the number of used CUs  |
+| nrm2        | _Euclidean Norm_                                   | CUs: 1-16 N must be grater of equal to the number of used CUs  |
+| rot         | _setup Givens rotation_                            | CUs: 1-16 N must be grater of equal to the number of used CUs  |
+| rotm        | _setup modified Givens rotation_                   | CUs: 1-10 N must be grater of equal to the number of used CUs  |
+| scal        | _x = a*x_                                          | CUs: 1-32 N must be grater of equal to the number of used CUs  |
+| swap        | _swap x and y_                                     | CUs: 1-16 N must be grater of equal to the number of used CUs  |
 
 ## L2
-* gbmv -> _banded matrix vector multiply_
-* gemv -> _matrix vector multiply_
-* gemv_new -> _matrix vector multiply_
-* sbmv -> _symmetric banded matrix vector multiply_
-* spmv -> _symmetric packed matrix vector multiply_
-* symv -> _symmetric matrix vector multiply_
-* tbmv -> _triangular banded matrix vector multiply_
-* tbsv -> _solving triangular banded matrix problems_
-* tpmv -> _triangular packed matrix vector multiply_
-* tpsv -> _solving triangular packed matrix problems_
-* trmv -> _triangular matrix vector multiply_
-* trsv -> _solving triangular matrix problems_
+| Kernel Name |                   Description                      |  Limitations   |
+| ----------- | -------------------------------------------------- | -----------    |
+|   gbmv      | _banded matrix vector multiply_                    |                |
+|   gemv      | _matrix vector multiply_                           |                |
+|   gemv_new  | _matrix vector multiply_                           |                |
+|   sbmv      | _symmetric banded matrix vector multiply_          |                |
+|   spmv      | _symmetric packed matrix vector multiply_          |                |
+|   symv      | _symmetric matrix vector multiply_                 |                |
+|   tbmv      | _triangular banded matrix vector multiply_         |                |
+|   tbsv      | _solving triangular banded matrix problems_        |                |
+|   tpmv      | _triangular packed matrix vector multiply_         |                |
+|   tpsv      | _solving triangular packed matrix problems_        |                |
+|   trmv      | _triangular matrix vector multiply_                |                |
+|   trsv      | _solving triangular matrix problems_               |                |
 
 ## L3
-* gemm -> _matrix matrix multiply_
-* symm -> _symmetric matrix matrix multiply_
-* trmm -> _triangular matrix matrix multiply_
-* trsm -> _solving triangular matrix with multiple right hand sides_
+| Kernel Name |                   Description                               |  Limitations   |
+| ----------- | ----------------------------------------------------------- | -------------- |
+|     gemm    |  _matrix matrix multiply_                                   |                |
+|     symm    |  _symmetric matrix matrix multiply_                         |                |
+|     trmm    |  _triangular matrix matrix multiply_                        |                |
+|     trsm    |  _solving triangular matrix with multiple right hand sides_ |                |
 
 ## SpMV
 
@@ -82,42 +87,51 @@ This guide assumes that you have a fully working system with the above character
     - This can be done from the main page of the [repository](https://github.com/cslab-ntua/OPTIMA-ICCS/tree/main) 
 2. Navigate to the root of template project directory
 
-        cd your_path_to_git_repo/OPTIMA-ICCS/template_project/
-
+```bash
+cd your_path_to_git_repo/OPTIMA-ICCS/template_project/
+```
 3. Open the make_script.sh with a text editor
 4. Navigate to _line 64_ and change the XILINX variables according to you system setup
 
-        export XILINX_XRT=/opt/xilinx/xrt
-        export XILINX_VIVADO=/opt/Xilinx/Vivado/2022.1/
-        export XILINX_VITIS=/opt/Xilinx/Vitis/2022.1/
-        export XILINX_VITIS_HLS=/opt/Xilinx/Vitis_HLS/2022.1/
+```bash
+export XILINX_XRT=/opt/xilinx/xrt
+export XILINX_VIVADO=/opt/Xilinx/Vivado/2022.1/
+export XILINX_VITIS=/opt/Xilinx/Vitis/2022.1/
+export XILINX_VITIS_HLS=/opt/Xilinx/Vitis_HLS/2022.1/
+```
 
 ## Testing kernels
 1. Navigate to the root of template project directory
 
-        cd your_path_to_git_repo/OPTIMA-ICCS/template_project/
+```bash
+cd your_path_to_git_repo/OPTIMA-ICCS/template_project/
+```
 
 2. Use the copy_files.sh script in order to copy into the template_project the necessary files for kernel testing. You can find the supported kernels in [list](https://github.com/cslab-ntua/OPTIMA-ICCS/wiki/Home/wiki#l1). Their name can be used as argument when calling the script. Example of usage of the copy_files script.
 
-        bash copy_files.sh -k=asum
+```bash
+bash copy_files.sh -k=asum
+```
 
 3. Execute the make_script.sh with the desired arguments. This script builds the entire project. 
     - \-k=\* or --kernel=\*   : specify the "kernel_name"
     - \-c=\* or --cus=\*      : specify the number of CUs depending on the kernel implementation. You can check the supported numbers of CUs for a specific kernel by navigating to the corresponding directory inside the [kernel_config_files](https://github.com/cslab-ntua/OPTIMA-ICCS/tree/main/kernel_config_files) directory. The supported number of CUs for each kernel is also referred on the .cfg files name 
-    - \-p=\* or --platform=\* : specify the platform. Could be either "u55" or "u280". The default setting is "u55"
+    - \-p=\* or --platform=\* : specify the platform. Currently OOPS supports only u55 platform. We intent to support u280 at the future
     - \-t=\* or --target=\*   : specify the target for building the project. Could be "Emulation-SW", "Emulation-HW" or "Hardware". The default value is "Emulation-SW". Example of using the make_script.sh
 
-    ```
-         bash make_script.sh -k=asum -c=16 -t=Emulation-SW
-    ```
+        ```bash
+        bash make_script.sh -k=asum -c=16 -t=Emulation-SW
+        ```
 4. Execute the run script by specifying the number of CUs and the target for execution. Example of usage of run_script
 
-        bash run_script.sh -c=16 -t=Emulation-SW
-
+```bash
+bash run_script.sh -c=16 -t=Emulation-SW
+```
 If you want to test another kernel first you must bring the template project to its initial state. This can be done using the clean_project.sh script, which deletes all the extra files that are generating during the building process.
 
-        bash clean_project.sh
-
+```bash
+bash clean_project.sh
+```
 
 
 

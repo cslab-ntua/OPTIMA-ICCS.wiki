@@ -12,34 +12,34 @@ The main idea for using this repository is to download a template project for th
     
 | Kernel Name |                   Description                      |  Limitations   |
 | ----------- | -------------------------------------------------- | -----------    |
-| asum        | _sum of absolute values_                           | CUs: 1-16 N must be grater of equal to the number of used CUs  |
-| axpy        | _y = a*x + y_                                      | CUs: 1-16 N must be grater of equal to the number of used CUs  |
-| copy        | _copy x into y_                                    | CUs: 1-16 N must be grater of equal to the number of used CUs  |
-| ddot        | _dot product with extended precision accumulation_ | CUs: 1-10 N must be grater of equal to the number of used CUs  |
-| dot         | _dot product_                                      | CUs: 1-10 N must be grater of equal to the number of used CUs  |
-| iamax       | _index of max abs value_                           | CUs: 1-16 N must be grater of equal to the number of used CUs  |
-| iamin       | _index of min abs value_                           | CUs: 1-16 N must be grater of equal to the number of used CUs  |
-| nrm2        | _Euclidean Norm_                                   | CUs: 1-16 N must be grater of equal to the number of used CUs  |
-| rot         | _setup Givens rotation_                            | CUs: 1-16 N must be grater of equal to the number of used CUs  |
-| rotm        | _setup modified Givens rotation_                   | CUs: 1-10 N must be grater of equal to the number of used CUs  |
-| scal        | _x = a*x_                                          | CUs: 1-32 N must be grater of equal to the number of used CUs  |
-| swap        | _swap x and y_                                     | CUs: 1-16 N must be grater of equal to the number of used CUs  |
+| asum        | _sum of absolute values_                           | CUs: 1-16, N must be grater of equal to the number of used CUs  |
+| axpy        | _y = a*x + y_                                      | CUs: 1-16, N must be grater of equal to the number of used CUs  |
+| copy        | _copy x into y_                                    | CUs: 1-16, N must be grater of equal to the number of used CUs  |
+| ddot        | _dot product with extended precision accumulation_ | CUs: 1-10, N must be grater of equal to the number of used CUs  |
+| dot         | _dot product_                                      | CUs: 1-10, N must be grater of equal to the number of used CUs  |
+| iamax       | _index of max abs value_                           | CUs: 1-16, N must be grater of equal to the number of used CUs  |
+| iamin       | _index of min abs value_                           | CUs: 1-16, N must be grater of equal to the number of used CUs  |
+| nrm2        | _Euclidean Norm_                                   | CUs: 1-16, N must be grater of equal to the number of used CUs  |
+| rot         | _setup Givens rotation_                            | CUs: 1-16, N must be grater of equal to the number of used CUs  |
+| rotm        | _setup modified Givens rotation_                   | CUs: 1-10, N must be grater of equal to the number of used CUs  |
+| scal        | _x = a*x_                                          | CUs: 1-32, N must be grater of equal to the number of used CUs  |
+| swap        | _swap x and y_                                     | CUs: 1-16, N must be grater of equal to the number of used CUs  |
 
 ## L2
 | Kernel Name |                   Description                      |  Limitations   |
 | ----------- | -------------------------------------------------- | -----------    |
-|   gbmv      | _banded matrix vector multiply_                    |                |
-|   gemv      | _matrix vector multiply_                           |                |
-|   gemv_new  | _matrix vector multiply_                           |                |
-|   sbmv      | _symmetric banded matrix vector multiply_          |                |
-|   spmv      | _symmetric packed matrix vector multiply_          |                |
-|   symv      | _symmetric matrix vector multiply_                 |                |
-|   tbmv      | _triangular banded matrix vector multiply_         |                |
-|   tbsv      | _solving triangular banded matrix problems_        |                |
-|   tpmv      | _triangular packed matrix vector multiply_         |                |
-|   tpsv      | _solving triangular packed matrix problems_        |                |
-|   trmv      | _triangular matrix vector multiply_                |                |
-|   trsv      | _solving triangular matrix problems_               |                |
+|   gbmv      | _banded matrix vector multiply_                    | CUs: 10        |
+|   gemv      | _matrix vector multiply_                           | CUs: 14        |
+|   gemv_new  | _matrix vector multiply_                           | CUs: 8         |
+|   sbmv      | _symmetric banded matrix vector multiply_          | CUs: 10        |
+|   spmv      | _symmetric packed matrix vector multiply_          | CUs: 8, Supports only upper triangular matrix as input, Minimum N=128, N must be power of 2        |
+|   symv      | _symmetric matrix vector multiply_                 | CUs: 10        |
+|   tbmv      | _triangular banded matrix vector multiply_         | CUs: 14        |
+|   tbsv      | _solving triangular banded matrix problems_        | CUs: 16        |
+|   tpmv      | _triangular packed matrix vector multiply_         | CUs: 8, Supports only upper triangular matrix as input, Minimum N=128, N must be power of 2         |
+|   tpsv      | _solving triangular packed matrix problems_        | CUs: 16        |
+|   trmv      | _triangular matrix vector multiply_                | CUs: 14        |
+|   trsv      | _solving triangular matrix problems_               | CUs: 1         |
 
 ## L3
 | Kernel Name |                   Description                               |  Limitations   |

@@ -28,18 +28,18 @@ The main idea for using this repository is to download a template project for th
 ## L2
 | Kernel Name |                   Description                      |  Limitations   |
 | ----------- | -------------------------------------------------- | -----------    |
-|   gbmv      | _banded matrix vector multiply_                    | CUs: 10        |
-|   gemv      | _matrix vector multiply_                           | CUs: 14        |
-|   gemv_new  | _matrix vector multiply_                           | CUs: 8         |
-|   sbmv      | _symmetric banded matrix vector multiply_          | CUs: 10        |
-|   spmv      | _symmetric packed matrix vector multiply_          | CUs: 8, Supports only upper triangular matrix as input, Minimum N=128, N must be power of 2        |
-|   symv      | _symmetric matrix vector multiply_                 | CUs: 10        |
-|   tbmv      | _triangular banded matrix vector multiply_         | CUs: 14        |
-|   tbsv      | _solving triangular banded matrix problems_        | CUs: 16        |
-|   tpmv      | _triangular packed matrix vector multiply_         | CUs: 8, Supports only upper triangular matrix as input, Minimum N=128, N must be power of 2         |
-|   tpsv      | _solving triangular packed matrix problems_        | CUs: 16 Supports only upper triangular matrix as input, Minimum N=256, N must be power of 2       |
-|   trmv      | _triangular matrix vector multiply_                | CUs: 14        |
-|   trsv      | _solving triangular matrix problems_               | CUs: 1         |
+|   gbmv      | _banded matrix vector multiply_                    | CUs: fixed number to 10        |
+|   gemv      | _matrix vector multiply_                           | CUs: fixed number to 14        |
+|   gemv_new  | _matrix vector multiply_                           | CUs: fixed number to 8         |
+|   sbmv      | _symmetric banded matrix vector multiply_          | CUs: fixed number to 10        |
+|   spmv      | _symmetric packed matrix vector multiply_          | CUs: fixed number to 8, Supports only upper triangular matrix as input, Minimum N=128, N must be power of 2        |
+|   symv      | _symmetric matrix vector multiply_                 | CUs: fixed number to 10        |
+|   tbmv      | _triangular banded matrix vector multiply_         | CUs: fixed number to 14        |
+|   tbsv      | _solving triangular banded matrix problems_        | CUs: fixed number to 16        |
+|   tpmv      | _triangular packed matrix vector multiply_         | CUs: fixed number to 8, Supports only upper triangular matrix as input, Minimum N=128, N must be power of 2         |
+|   tpsv      | _solving triangular packed matrix problems_        | CUs: fixed number to 16 Supports only upper triangular matrix as input, Minimum N=256, N must be power of 2       |
+|   trmv      | _triangular matrix vector multiply_                | CUs: fixed number to 14        |
+|   trsv      | _solving triangular matrix problems_               | CUs: fixed number to 1         |
 
 ## L3
 | Kernel Name |                   Description                               |  Limitations   |

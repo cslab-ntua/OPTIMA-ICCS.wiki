@@ -37,7 +37,7 @@ The main idea for using this repository is to download a template project for th
 |   tbmv      | _triangular banded matrix vector multiply_         | CUs: 14        |
 |   tbsv      | _solving triangular banded matrix problems_        | CUs: 16        |
 |   tpmv      | _triangular packed matrix vector multiply_         | CUs: 8, Supports only upper triangular matrix as input, Minimum N=128, N must be power of 2         |
-|   tpsv      | _solving triangular packed matrix problems_        | CUs: 16        |
+|   tpsv      | _solving triangular packed matrix problems_        | CUs: 16 Supports only upper triangular matrix as input, Minimum N=256, N must be power of 2       |
 |   trmv      | _triangular matrix vector multiply_                | CUs: 14        |
 |   trsv      | _solving triangular matrix problems_               | CUs: 1         |
 

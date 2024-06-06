@@ -44,12 +44,15 @@ The main idea for using this repository is to download a template project for th
 ## L3
 | Kernel Name |                   Description                               |  Limitations   |
 | ----------- | ----------------------------------------------------------- | -------------- |
-|     gemm    |  _matrix matrix multiply_                                   |                |
-|     symm    |  _symmetric matrix matrix multiply_                         |                |
-|     trmm    |  _triangular matrix matrix multiply_                        |                |
-|     trsm    |  _solving triangular matrix with multiple right hand sides_ |                |
+|     gemm    |  _matrix matrix multiply_                                   |CUs: fixed number to 8  |
+|     symm    |  _symmetric matrix matrix multiply_                         |CUs: fixed number to 2  |
+|     trmm    |  _triangular matrix matrix multiply_                        |CUs: fixed number to 4  |
+|     trsm    |  _solving triangular matrix with multiple right hand sides_ |CUs: fixed number to 10 |
+
+Note: trsm may produce wrong results numerically.
 
 ## SpMV
+CUs: fixed number to 16
 
 ## CAE
 

@@ -55,7 +55,10 @@ Note: trsm may produce wrong results numerically.
 CUs: fixed number to 16
 
 ## CAE
-
+| Kernel Name |                   Description                      |  Limitations   |
+| ----------- | -------------------------------------------------- | -----------    |
+|   jacobi    | _applies the Jacobi preconditioning_             | up to 8192x8192 matrices |
+|   lu        | _matrix decomposition to upper and lower ones_   | up to 8192x8192 matrices |
 
 ***
 

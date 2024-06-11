@@ -1,7 +1,7 @@
 Welcome to the OPTIMA-ICCS wiki!
 
 # OOPS Library
-The OOPS library, part of the work done for the [OPTIMA](https://cordis.europa.eu/project/id/955739) EuroHPC JU project, supports in total 31 kernels, including BLAS L1, L2, L3, sparse matrix-vector multiplication, as well as a Jacobi preconditioner and matrix LU decomposition. OOPS enables performance and energy-efficient HPC implementations that can reduce energy consumption (when compared to server-class machines) up to 50x for L1 BLAS kernels, up to 20x for specific L2 BLAS kernels, up to 1.5x for specific L3 BLAS kernels, and up to 1.5x for CAE solvers.
+The OOPS library, part of the work done for the [OPTIMA](https://cordis.europa.eu/project/id/955739) EuroHPC JU project, supports in total 30 kernels, including BLAS L1, L2, L3, sparse matrix-vector multiplication, as well as a Jacobi preconditioner and matrix LU decomposition. OOPS enables performance and energy-efficient HPC implementations that can reduce energy consumption (when compared to server-class machines) up to 50x for L1 BLAS kernels, up to 20x for specific L2 BLAS kernels, up to 1.5x for specific L3 BLAS kernels, and up to 1.5x for CAE solvers.
 
 The main idea for using this repository is to download a template project for the AMD / Xilinx Vitis workflow by specifying the kernel that will be implemented to hardware. All kernels support **single precision floating point** data type. Please note that some kernels have limitations regarding their supported data formats and execution, designated in the tables below.
 

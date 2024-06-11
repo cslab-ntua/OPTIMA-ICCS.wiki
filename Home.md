@@ -57,8 +57,8 @@ CUs: fixed number to 16
 ## CAE
 | Kernel Name |                   Description                      |  Limitations   |
 | ----------- | -------------------------------------------------- | -----------    |
-|   jacobi    | _applies the Jacobi preconditioning_             | up to 8192x8192 matrices |
-|   lu        | _matrix decomposition to upper and lower ones_   | up to 8192x8192 matrices, input matrix main diagonal must not contain 0s |
+|   jacobi    | _applies the Jacobi preconditioning_             | up to 8192x8192 matrices, single precision floating point format |
+|   lu        | _matrix decomposition to upper and lower ones_   | up to 8192x8192 matrices, single precision floating point format, input matrix main diagonal must not contain 0s |
 
 ***
 
